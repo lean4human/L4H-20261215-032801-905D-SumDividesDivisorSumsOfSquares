@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $m$, there is a positive integer $n$ such that $(m+n)\\mid\\bigl(\\sigma(m^2)+\\sigma(n^2)\\bigr)$.",
+      "id": "independent-subquestion",
+      "lean_fragment": "let sigma (k : ℕ) : ℕ := (Nat.divisors k).sum id\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧ (m + n) ∣ (sigma (m ^ 2) + sigma (n ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$",
+      "id": "positive-parameter",
+      "lean_fragment": "∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a positive integer $n$",
+      "id": "positive-witness",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, let $\\sigma(k)=\\sum_{d\\mid k,\\ d>0} d$ be the sum of its positive divisors.",
+      "id": "divisor-sum",
+      "lean_fragment": "let sigma (k : ℕ) : ℕ := (Nat.divisors k).sum id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma(m^2)+\\sigma(n^2)",
+      "id": "sum-of-divisor-sums-of-squares",
+      "lean_fragment": "sigma (m ^ 2) + sigma (n ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(m+n)\\mid\\bigl(\\sigma(m^2)+\\sigma(n^2)\\bigr)$",
+      "id": "divisibility",
+      "lean_fragment": "(m + n) ∣ (sigma (m ^ 2) + sigma (n ^ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cdf17384792e6b9412de452d157b35dcabbb9050",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the full second part of the conjecture. For every positive starting integer, it requires a positive integer that satisfies the divisibility condition. Square each of the two integers, sum all the positive divisors of each square separately, and add the two sums. The resulting total must be a multiple of the sum of the original integers.",
+      "credit": "Zhi-Wei Sun posed the second part of Conjecture 4.10 on 30 September 2014. In Remark 4.10, he gives an example with four as the starting integer and seven as the chosen integer. The paper lists OEIS entry A248054 as related data.",
+      "motivation": "Given any positive integer, Sun asks whether one can choose a positive integer so that the sum of the two original numbers divides a total obtained from their squares. To find that total, add up the positive divisors of each square separately and then combine the two sums.",
+      "statement": "For every positive integer $m$, there is a positive integer $n$ such that $(m+n)\\mid\\bigl(\\sigma(m^2)+\\sigma(n^2)\\bigr)$.",
+      "title": "Sun’s Conjecture 4.10(ii) on divisibility of a sum of divisor sums of squares"
+    },
+    "zh": {
+      "contribution": "冻结命题完整表述了猜想的第二问。对于任意给定的正整数，命题要求找到一个满足整除条件的正整数。先将两个数分别平方，再分别求出每个平方的全部正约数之和，最后把两个约数和相加。所得总和必须是原来两个正整数之和的倍数。",
+      "credit": "孙智伟于 2014 年 9 月 30 日提出猜想 4.10 的第二问。他在备注 4.10 中给出一个算例，给定的正整数是四，选出的正整数是七。论文将 OEIS 条目 A248054 列为相关数据。",
+      "motivation": "孙智伟问，给定任意一个正整数，是否总能选出一个正整数，使两数之和整除根据各自平方算出的总和。计算这个总和时，先分别求出每个平方的所有正约数之和，再把得到的两个约数和相加。",
+      "statement": "对任意正整数 $m$，存在正整数 $n$ 使得 $(m+n)\\mid\\bigl(\\sigma(m^2)+\\sigma(n^2)\\bigr)$。",
+      "title": "孙智伟猜想 4.10(ii)：两个平方数的约数和之和的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032801-905D-SumDividesDivisorSumsOfSquares",
+  "review_scope": {
+    "boundary_cases": "全称量词在 m=0 处的蕴涵前提为假，n=0 被存在量词内的正性排除。最小输入 m=1 纳入范围，n=1 可作见证。对允许的 m,n，m+n≥2，两个平方均至少为 1，因此 Mathlib 的零约数集约定不影响题义。",
+    "correspondence": {
+      "conclusion": "对每个正整数 m，须有一个可依赖于 m 的正整数 n，使 m+n 整除 σ(m²)+σ(n²)。",
+      "correspondence": "冻结 README 第 5 行给出完整断言，第 13 行给出正性和 σ 的定义。Target 第 4 行以自然数正约数的有限和定义 σ，第 5 行给出相同的量词、正性以及整除式。实际保存的中英题面与定义使用相同公式，主引文分别定位到提出猜想与定义记号的页码。",
+      "definitions": "对每个正整数 k，σ(k) 是 k 的所有正约数之和。计算时先分别求 m² 和 n²，再分别求这两个平方的正约数和，最后将两项相加。若存在整数 q 使 σ(m²)+σ(n²)=(m+n)q，便满足原文的整除关系。",
+      "hypotheses": "m 与所选的 n 均为正整数。对 m 的限制作为全称量词下的蕴涵前提，对 n 的限制作为存在量词内的合取。原问允许所有正整数作为参数和候选见证，包括 1、相等的两数及有公因数的两数。",
+      "reviewer": "site-review-64yomj8L9XNucH0lwC2DDuassfATh4apwahowHvbCe8",
+      "scope": "审核范围为猜想 4.10(ii) 的完整单句。4.10(i) 在 2014-09-29 另行陈述，使用 σ(m)²+σ(n)² 并自行量化 m、n。备注 4.10 的第二个算例检验 (ii) 在 m=4 时的一个见证。备注和参考文献 [10] 将 A248054 列为相关数据。https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18",
+      "source_statement": "孙智伟《Some New Problems in Additive Combinatorics》第 4 节，arXiv:1309.1679v9 的 PDF 第 17 页及印刷第 17 页，Conjecture 4.10(ii)，署期 2014-09-30。恢复数学上标及间距后，原句为“(ii) (2014-09-30) For any m ∈ ℤ⁺, we have (m + n) | (σ(m²) + σ(n²)) for some n ∈ ℤ⁺.” 第 16 页的猜想 4.7 定义了 σ。https://arxiv.org/pdf/1309.1679v9#page=16 https://arxiv.org/pdf/1309.1679v9#page=17"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 ℕ、严格序、自然数加法、幂和整除，以及 Nat.divisors、Finset.sum 与 id。Nat.divisors k 按定义在 1≤d<k+1 中保留满足 d∣k 的 d。正整数 k 的正约数自然满足 d≤k，因此有限求和恰为原文定义。猜想 4.7 提供 σ 的记号。",
+    "domains": "源文的 m,n 属于 ℤ⁺，Lean 用带严格正性条件的 ℕ 等价表示这两个范围。平方、两次有限求和、外层加法和整除均在 ℕ 中计算。两侧均正，从源文的整数整除所得商也为正整数。",
+    "nonvacuity": "取 m=n=1 时 σ(1)=1，整除式为 2∣2。原文的 (4,7) 给出 σ(16)=1+2+4+8+16=31 和 σ(49)=1+7+49=57，且 88=11×8，故同样存在实际见证。",
+    "preparer": "site-publication-cdf17384792e6b9412de452d157b35dcabbb9050",
+    "reviewer": "site-review-64yomj8L9XNucH0lwC2DDuassfATh4apwahowHvbCe8",
+    "source_sha256": "11d9cedcc20bbc0e57ddd00299b4681341f7a361f97558ab60a32e5287bc945b",
+    "target_digest": "aa766dad82a92d4042c848a312148c402ad8300f1ed7df317bb577bb3f9d5dab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section 4, page 17, Conjecture 4.10(ii), dated 2014-09-30. The divisor-sum notation is defined in Conjecture 4.7 on page 16.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed this conjecture on 2014-09-30 and provided the example recorded in Remark 4.10, second displayed example, with initial integer 4.",
+    "revision": "cdf17384792e6b9412de452d157b35dcabbb9050",
+    "sha256": "11d9cedcc20bbc0e57ddd00299b4681341f7a361f97558ab60a32e5287bc945b"
+  },
+  "source_digest": "11d9cedcc20bbc0e57ddd00299b4681341f7a361f97558ab60a32e5287bc945b",
+  "sources": {
+    "README.md": {
+      "sha256": "11d9cedcc20bbc0e57ddd00299b4681341f7a361f97558ab60a32e5287bc945b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let sigma (k : ℕ) : ℕ := (Nat.divisors k).sum id\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧ (m + n) ∣ (sigma (m ^ 2) + sigma (n ^ 2))\n",
+    "state": "preparing",
+    "target_digest": "aa766dad82a92d4042c848a312148c402ad8300f1ed7df317bb577bb3f9d5dab"
+  },
+  "target_id": "proposition"
+}
